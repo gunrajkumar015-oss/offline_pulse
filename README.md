@@ -1,4 +1,3 @@
-I’m reviewing the repository structure and existing README so the replacement matches the project accurately.
 
 # Offline Pulse
 
