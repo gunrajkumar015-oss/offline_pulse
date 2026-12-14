@@ -27,10 +27,6 @@ android {
         versionName = flutter.versionName
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17
-    }
-
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
@@ -40,7 +36,7 @@ android {
     }
 }
 
-depenencies {
+dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
