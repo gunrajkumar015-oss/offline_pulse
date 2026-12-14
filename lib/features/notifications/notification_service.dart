@@ -163,7 +163,10 @@ class NotificationService {
             body: todo.notes.isEmpty ? 'Todo due now' : todo.notes,
             scheduledAt: todo.dueDateTime!,
             mode: todo.alertMode,
-            payload: 'todo:${todo.id}',
+            // REPLACE the old `payload: 'todo:${todo.id}',` line with:
+            payload: todo.alertMode == AlertMode.alarm
+                ? 'todo:${todo.id}|alarm'
+                : 'todo:${todo.id}',
             withActions: true,
           ),
         );
@@ -184,7 +187,10 @@ class NotificationService {
                 : event.description,
             scheduledAt: trigger,
             mode: event.alertMode,
-            payload: 'event:${event.id}',
+            // REPLACE the old `payload: 'event:${event.id}',` line with:
+            payload: event.alertMode == AlertMode.alarm
+                ? 'event:${event.id}|alarm'
+                : 'event:${event.id}',
             withActions: false,
           ),
         );
