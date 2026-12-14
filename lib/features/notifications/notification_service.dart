@@ -292,7 +292,9 @@ class NotificationService {
     ];
 
     final android = AndroidNotificationDetails(
-      isAlarm ? 'offline_pulse_alarms_$soundPreset' : 'offline_pulse_reminders_$soundPreset',
+      isAlarm
+          ? 'offline_pulse_alarms_$soundPreset'
+          : 'offline_pulse_reminders_$soundPreset',
       isAlarm ? 'Alarms' : 'Reminders',
       channelDescription: isAlarm
           ? 'Full-screen alarm notifications'
@@ -307,10 +309,13 @@ class NotificationService {
       enableVibration: true,
       vibrationPattern: vibration,
       fullScreenIntent: isAlarm,
+      ongoing: isAlarm,
+      autoCancel: !isAlarm,
       audioAttributesUsage:
       isAlarm ? AudioAttributesUsage.alarm : AudioAttributesUsage.notification,
       actions: actions,
     );
+
 
     final ios = DarwinNotificationDetails(
       presentAlert: true,

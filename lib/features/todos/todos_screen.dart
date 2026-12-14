@@ -4,6 +4,7 @@ import '../../core/models/app_models.dart';
 import '../../core/utils/date_time_utils.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../notifications/permission_banner.dart';
+import '../notifications/notification_service.dart';
 import 'todo_editor_sheet.dart';
 import 'todos_provider.dart';
 
@@ -23,7 +24,7 @@ class TodosScreen extends ConsumerWidget {
             state: perms,
             onRequest: () => ref.read(permissionStateProvider.notifier).request(),
             onOpenAlarmSettings: () =>
-                NotificationServiceSafe.openExactSettings(),
+                NotificationService.instance.openExactAlarmSettings(),
           ),
           Expanded(
             child: todos.isEmpty

@@ -28,7 +28,7 @@ class NotesScreen extends ConsumerWidget {
                 prefixIcon: Icon(Icons.search),
                 hintText: 'Search notes...',
               ),
-              onChanged: (v) => ref.read(notesQueryProvider.notifier).state = v,
+              onChanged: (v) => ref.read(notesQueryProvider.notifier).setQuery(v),
             ),
           ),
           Expanded(
