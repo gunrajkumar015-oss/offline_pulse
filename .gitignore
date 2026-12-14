@@ -18,6 +18,22 @@ migrate_working_dir/
 *.iws
 .idea/
 
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+*.crt
+*.bak
+*.backup
+google-services.json
+GoogleService-Info.plist
+backups/
+exports/
+*.hive
+*.offline-pulse.json
+
+
 # The .vscode folder contains launch configuration and tasks you configure in
 # VS Code which you may wish to be included in version control, so this line
 # is commented out by default.
