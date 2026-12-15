@@ -55,7 +55,7 @@ class NotificationService {
     );
 
     await _plugin.initialize(
-      const InitializationSettings(
+      settings: const InitializationSettings(
         android: androidInit,
         iOS: darwinInit,
       ),
@@ -132,7 +132,7 @@ class NotificationService {
   }
 
   Future<void> cancel(int notificationId) async {
-    await _plugin.cancel(notificationId);
+    await _plugin.cancel(id: notificationId);
   }
 
   Future<void> cancelAll() async {
@@ -225,11 +225,11 @@ class NotificationService {
   }) async {
     final target = tz.TZDateTime.now(tz.local).add(delay);
     await _plugin.zonedSchedule(
-      notificationId,
-      'Snoozed: $title',
-      'Reminder postponed by ${delay.inMinutes} minutes',
-      target,
-      _details(
+      id: notificationId,
+      title: 'Snoozed: $title',
+      body: 'Reminder postponed by ${delay.inMinutes} minutes',
+      scheduledDate: target,
+      notificationDetails: _details(
         mode: AlertMode.reminder,
         soundPreset: soundPreset,
         withActions: true,
@@ -245,11 +245,11 @@ class NotificationService {
       ) async {
     final scheduled = tz.TZDateTime.from(entry.scheduledAt, tz.local);
     await _plugin.zonedSchedule(
-      entry.id,
-      entry.title,
-      entry.body,
-      scheduled,
-      _details(
+      id: entry.id,
+      title: entry.title,
+      body: entry.body,
+      scheduledDate: scheduled,
+      notificationDetails: _details(
         mode: entry.mode,
         soundPreset: soundPreset,
         withActions: entry.withActions,
