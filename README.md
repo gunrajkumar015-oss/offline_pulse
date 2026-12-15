@@ -1,19 +1,97 @@
-
 # Offline Pulse
 
-Offline Pulse is a completely offline Flutter application for organizing tasks, reminders, alarms, notes, and calendar events. It is designed to keep all personal data on the device without requiring an internet connection or online account.
+Offline Pulse is a cross-platform, privacy-focused personal organization app built with Flutter. It combines todos, alarms, calendar events, birthdays, notes, and app settings in a single offline experience.
+
+All data is stored locally using Hive CE. No account, backend server, or internet connection is required for normal use.
 
 ## Features
 
-- Create, edit, complete, and delete tasks
-- Add due dates and reminders to tasks
-- Create local alarms and notifications
-- View scheduled activities using a calendar
-- Create and organize notes
-- Store data locally using Hive
-- Export or import application data
-- Share content through supported device apps
-- Run on Android, iOS, web, Windows, Linux, and macOS
+### Home Dashboard
+
+- Displays overdue tasks
+- Displays remaining tasks scheduled for today
+- Displays the next five upcoming calendar events
+- Shows task completion status
+- Provides a quick summary of today’s responsibilities
+
+### Todos and Alerts
+
+- Create, edit, complete, and delete todos
+- Add titles and descriptions
+- Select due dates and times
+- Add subtasks
+- Mark subtasks as complete
+- Assign priorities:
+  - Low
+  - Medium
+  - High
+- Assign categories:
+  - General
+  - Work
+  - Study
+  - Personal
+  - Health
+- Configure repeat schedules:
+  - None
+  - Daily
+  - Weekly
+  - Monthly
+- Choose reminder or alarm alert mode
+- Snooze todo notifications
+- Complete todos directly from notification actions
+- Automatically create the next occurrence of repeating todos
+- Display notification and exact-alarm permission status
+
+### Calendar
+
+- Switch between month and week views
+- Add, edit, and delete calendar events
+- Select event dates and times
+- Add event descriptions
+- Mark events as birthdays
+- Configure reminder lead time
+- Choose reminder or alarm mode
+- View events for the selected date
+- Display birthdays throughout the matching month and day
+
+### Notes
+
+- Create, edit, and delete notes
+- Search notes by title or content
+- Store notes locally
+- Display updated dates
+- Sort notes by most recently updated
+
+### Notifications and Alarms
+
+- Initialize local notifications
+- Schedule todo and calendar notifications
+- Sync scheduled notifications at startup
+- Request notification permissions
+- Open Android exact-alarm settings
+- Display a full-screen alarm screen
+- Snooze or stop alarms
+- Use notification actions to complete or snooze todos
+- Support configurable notification sounds:
+  - Soft chime
+  - Classic bell
+  - Urgent alarm
+
+### Settings
+
+- Enable or disable dark mode
+- Change notification sound
+- Configure the default reminder lead time:
+  - At the scheduled time
+  - 5 minutes
+  - 10 minutes
+  - 15 minutes
+  - 30 minutes
+  - 60 minutes
+  - 24 hours
+- Export all app data as JSON
+- Import and restore JSON backups
+- Reschedule notifications after restoring backups
 
 ## Technology Stack
 
@@ -21,13 +99,27 @@ Offline Pulse is a completely offline Flutter application for organizing tasks, 
 - **Language:** Dart
 - **State Management:** Flutter Riverpod
 - **Local Database:** Hive CE
-- **Notifications:** Flutter Local Notifications
-- **Timezone Support:** Timezone and Flutter Timezone
-- **Calendar:** Table Calendar
-- **Internationalization:** Intl
-- **File Operations:** File Picker and Path Provider
-- **Sharing:** Share Plus
-- **UI:** Material Design
+- **Notifications:** flutter_local_notifications
+- **Timezone:** timezone and flutter_timezone
+- **Calendar:** table_calendar
+- **Date Formatting:** intl
+- **File Selection:** file_picker
+- **Local Files:** dart:io and path_provider
+- **Sharing:** share_plus
+- **UI:** Material 3
+
+## Supported Platforms
+
+The project includes configuration for:
+
+- Android
+- iOS
+- Web
+- Windows
+- macOS
+- Linux
+
+Platform behavior depends on the Flutter SDK and notification support of the target platform.
 
 ## Project Structure
 
@@ -35,6 +127,10 @@ Offline Pulse is a completely offline Flutter application for organizing tasks, 
 offline_pulse/
 ├── android/
 ├── ios/
+├── linux/
+├── macos/
+├── web/
+├── windows/
 ├── lib/
 │   ├── app/
 │   │   ├── app.dart
@@ -42,8 +138,11 @@ offline_pulse/
 │   │   └── theme.dart
 │   ├── core/
 │   │   ├── constants/
+│   │   │   └── app_constants.dart
 │   │   ├── models/
+│   │   │   └── app_models.dart
 │   │   └── utils/
+│   │       └── date_time_utils.dart
 │   ├── features/
 │   │   ├── calendar/
 │   │   ├── home/
@@ -54,34 +153,102 @@ offline_pulse/
 │   │   └── todos/
 │   ├── shared/
 │   │   └── widgets/
+│   │       └── empty_state.dart
 │   └── main.dart
-├── linux/
-├── macos/
 ├── test/
-├── web/
-├── windows/
 ├── pubspec.yaml
-└── pubspec.lock
+├── pubspec.lock
+└── README.md
 ```
+
+## Data Models
+
+### TodoItem
+
+- ID
+- Notification ID
+- Title
+- Notes
+- Due date and time
+- Priority
+- Category
+- Repeat rule
+- Alert mode
+- Subtasks
+- Completion status
+- Creation date
+
+### SubTask
+
+- ID
+- Title
+- Completion status
+
+### CalendarEventItem
+
+- ID
+- Notification ID
+- Title
+- Description
+- Date and time
+- Birthday status
+- Reminder lead time
+- Alert mode
+
+### NoteItem
+
+- ID
+- Title
+- Body
+- Updated date
+
+### AppSettings
+
+- Dark mode
+- Notification sound
+- Default reminder lead time
+
+## Local Storage
+
+Offline Pulse uses four Hive CE boxes:
+
+- `todos_box`
+- `events_box`
+- `notes_box`
+- `settings_box`
+
+Every update is saved to its local box and flushed to storage.
+
+## Backup Format
+
+A JSON backup contains:
+
+- App settings
+- Todos and subtasks
+- Calendar events
+- Notes
+- Export date
+- Backup format version
 
 ## Prerequisites
 
-Install the following before running the project:
+Install the following:
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install)
+- Flutter SDK
 - Dart SDK included with Flutter
 - Android Studio or Visual Studio Code
-- Android SDK and emulator for Android development
-- Xcode and CocoaPods for iOS development
+- Android SDK for Android development
+- Xcode for iOS development
+- Platform-specific desktop build tools
 - Git
 
-Verify the Flutter installation:
+The project requires Dart SDK `^3.12.0`.
+
+Verify the environment:
 
 ```bash
 flutter doctor
 ```
-
-The project requires Dart SDK `^3.12.0`.
 
 ## Installation
 
@@ -98,21 +265,10 @@ Install dependencies:
 flutter pub get
 ```
 
-Run the application:
+Run the app:
 
 ```bash
 flutter run
-```
-
-Run on a specific platform:
-
-```bash
-flutter run -d windows
-flutter run -d linux
-flutter run -d macos
-flutter run -d chrome
-flutter run -d android
-flutter run -d ios
 ```
 
 List available devices:
@@ -121,85 +277,26 @@ List available devices:
 flutter devices
 ```
 
-## Dependencies
+Run on a selected device:
 
-The main application dependencies are:
-
-```yaml
-hive_ce: ^2.6.0
-hive_ce_flutter: ^2.6.0
-flutter_riverpod: ^3.5.0
-flutter_local_notifications: ^23.0.4
-timezone: ^0.11.2
-flutter_timezone: ^5.1.1
-table_calendar: ^3.2.1
-intl: ^0.20.2
-path_provider: ^2.1.5
-file_picker: ^8.1.7
-share_plus: ^10.1.4
+```bash
+flutter run -d <device-id>
 ```
 
-## Application Modules
+Run on common platforms:
 
-### Tasks and Todos
+```bash
+flutter run -d chrome
+flutter run -d android
+flutter run -d ios
+flutter run -d windows
+flutter run -d linux
+flutter run -d macos
+```
 
-The todos module will manage all task-related operations, including:
+## Development Commands
 
-- Creating tasks
-- Updating task titles and descriptions
-- Setting due dates
-- Marking tasks as completed
-- Deleting tasks
-- Managing task categories or priorities
-- Linking reminders to tasks
-
-### Calendar
-
-The calendar module provides a calendar-based overview of todos, alarms, reminders, and notes with scheduled dates.
-
-### Notes
-
-The notes module is intended to provide:
-
-- Creating notes
-- Editing notes
-- Deleting notes
-- Searching notes
-- Organizing notes locally
-- Exporting or sharing notes
-
-### Reminders and Notifications
-
-Local notifications can be used to remind users about:
-
-- Task deadlines
-- Scheduled alarms
-- Upcoming events
-- Daily or repeated reminders
-
-Notification behavior may differ across Android, iOS, Windows, Linux, and web platforms.
-
-### Storage
-
-Hive CE is used as the local database. Application data may include:
-
-- Todo items
-- Notes
-- Calendar events
-- Alarm schedules
-- User settings
-- App configuration
-- Backup preferences
-
-No internet connection or backend server is required.
-
-### Import and Export
-
-The storage module will support backing up and restoring application data through local files. File Picker is used to select files, while Share Plus can share exported data.
-
-## Development
-
-Format the Dart code:
+Format Dart files:
 
 ```bash
 dart format .
@@ -223,39 +320,33 @@ Run tests with expanded output:
 flutter test --reporter expanded
 ```
 
-Check for outdated packages:
+Check outdated dependencies:
 
 ```bash
 flutter pub outdated
 ```
 
-Upgrade packages:
+Upgrade dependencies:
 
 ```bash
 flutter pub upgrade
 ```
 
-## Platform Setup
+## Build Commands
 
-### Android
-
-Enable the required notification and exact alarm permissions if Android notifications are implemented.
-
-Typical Android requirements include:
-
-- Notification permission
-- Exact alarm permission
-- Scheduled notification support
-- Storage and file access where required
-- Proper Android manifest configuration
-
-Build an APK:
+### Android APK
 
 ```bash
 flutter build apk --release
 ```
 
-Build an Android App Bundle:
+Generated APK:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+### Android App Bundle
 
 ```bash
 flutter build appbundle --release
@@ -263,45 +354,23 @@ flutter build appbundle --release
 
 ### iOS
 
-Open the iOS project in Xcode:
+```bash
+flutter build ios --release
+```
+
+Open the iOS workspace:
 
 ```bash
 open ios/Runner.xcworkspace
 ```
 
-Configure:
-
-- Development team
-- Bundle identifier
-- Notification capabilities
-- Background modes if required
-- Minimum supported iOS version
-
-Build the application:
-
-```bash
-flutter build ios --release
-```
-
 ### Web
-
-Run locally:
-
-```bash
-flutter run -d chrome
-```
-
-Build for deployment:
 
 ```bash
 flutter build web --release
 ```
 
-Hive and notifications may have platform-specific behavior on web.
-
 ### Windows
-
-Build a Windows executable:
 
 ```bash
 flutter build windows --release
@@ -309,89 +378,109 @@ flutter build windows --release
 
 ### Linux
 
-Install required Linux build tools:
-
-```bash
-sudo apt update
-sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev
-```
-
-Build:
-
 ```bash
 flutter build linux --release
 ```
 
 ### macOS
 
-Open the macOS project:
-
-```bash
-open macos/Runner.xcworkspace
-```
-
-Build:
-
 ```bash
 flutter build macos --release
 ```
 
-## Data and Privacy
+## Notification Setup
 
-Offline Pulse is intended to operate completely offline.
+Notification behavior depends on the target platform and operating system.
 
-- Data is stored locally on the user's device
-- No account or login is required
-- No data is sent to a remote server
-- No internet API is required for core features
-- Users remain responsible for device backups and exports
-- Shared or exported files may contain personal information
+Android users may need to grant:
+
+- Notification permission
+- Exact alarm permission
+
+The app provides permission and exact-alarm controls where the notification service supports them.
+
+Notification actions include:
+
+- Tap an alarm to open the alarm screen
+- Complete a todo
+- Snooze a todo
+
+Alarm behavior should be tested on the target Android API level because notification and exact-alarm permissions vary between Android versions.
+
+## Backup and Restore
+
+### Export a backup
+
+1. Open **Settings**
+2. Select **Export Backup (JSON)**
+3. Save or share the generated backup file
+
+### Restore a backup
+
+1. Open **Settings**
+2. Select **Import Backup (JSON)**
+3. Select the backup JSON file
+4. Wait for the data to be restored
+5. Verify todos, events, notes, and settings
+
+Importing replaces existing todos, calendar events, notes, and app settings.
+
+## Privacy
+
+Offline Pulse is designed for local use.
+
+- No account is required
+- No personal data is uploaded to a server
+- Core features do not require internet access
+- Notifications are handled locally
+- Backups contain personal application data
+- Shared backups are sent using a service selected by the user
 
 ## Testing
 
-Widget tests are located in the `test` directory.
+The existing widget test verifies that the OfflinePulse app builds without crashing and that the **Today** screen is visible.
 
-To add tests, create files inside `test/` and follow this structure:
+Run tests:
 
-```dart
-import 'package:flutter_test/flutter_test.dart';
-
-void main() {
-  test('Example test', () {
-    expect(1 + 1, 2);
-  });
-}
+```bash
+flutter test
 ```
+
+Additional tests can cover:
+
+- Todo creation and completion
+- Subtask completion
+- Repeating todo behavior
+- Calendar event filtering
+- Birthday matching
+- Note search
+- Hive storage operations
+- JSON backup and restore
+- Notification scheduling
+- Theme settings
+- Import data replacement
 
 ## Troubleshooting
 
-### Dependencies fail to download
+### Dependencies fail to install
 
 ```bash
 flutter clean
 flutter pub get
 ```
 
-### Flutter cache problems
+### Android build fails
 
 ```bash
-flutter doctor -v
 flutter clean
 flutter pub get
-```
-
-### Android build issues
-
-```bash
-flutter clean
 cd android
 ./gradlew clean
 cd ..
-flutter pub get
 flutter run
 ```
 
-### iOS dependencies fail to install
+### iOS dependencies fail
 
 ```bash
 cd ios
@@ -400,19 +489,23 @@ cd ..
 flutter run
 ```
 
-### Platform project is missing
+### Notification permission is missing
 
-Recreate generated platform files only if they were accidentally removed:
+Open the app permission banner and grant notification access.
+
+On Android, exact-alarm permission may also be required.
+
+### Recreate platform folders
+
+Only recreate platform folders if they were accidentally removed:
 
 ```bash
 flutter create .
 ```
 
-Review Git changes carefully after running this command because it may modify platform configuration.
+Review all generated changes carefully before committing.
 
 ## Contributing
-
-Contributions are welcome.
 
 1. Fork the repository
 2. Create a feature branch:
@@ -421,57 +514,30 @@ Contributions are welcome.
 git checkout -b feature/your-feature-name
 ```
 
-3. Make the changes
-4. Format and analyze the code:
+3. Format and analyze the code:
 
 ```bash
 dart format .
 flutter analyze
-```
-
-5. Run tests:
-
-```bash
 flutter test
 ```
 
-6. Commit your changes:
+4. Commit and push the changes:
 
 ```bash
-git commit -m "Add your feature"
-```
-
-7. Push the branch:
-
-```bash
+git commit -m "Add new feature"
 git push origin feature/your-feature-name
 ```
 
-8. Open a pull request
-
-## Planned Improvements
-
-- Complete todo and note management screens
-- Implement alarm scheduling
-- Add recurring reminders
-- Add categories and priorities
-- Improve calendar synchronization between features
-- Add backup and restore
-- Add themes and appearance settings
-- Add search and filtering
-- Add data encryption
-- Improve accessibility
-- Add automated unit and widget tests
-- Add app icons and branded splash screen
-- Improve desktop and web support
+5. Open a pull request
 
 ## License
 
-Add your preferred license here, such as MIT, Apache 2.0, or GPL-3.0.
+No license file is currently included. Add a license before publishing or distributing the project publicly.
 
 ## Author
 
-Developed by Gunraj Kumar.
+Gunraj Kumar
 
 ## Repository
 
