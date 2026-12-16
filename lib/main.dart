@@ -51,13 +51,27 @@ Future<void> main() async {
     },
   );
 
-  final launchPayload = await NotificationService.instance.getLaunchPayload();
+  //final launchPayload = await NotificationService.instance.getLaunchPayload();
 
-  await NotificationService.instance.syncAllScheduled(
-    todos: storage.getTodos(),
-    events: storage.getEvents(),
-    settings: storage.getSettings(),
-  );
+  //await NotificationService.instance.syncAllScheduled(
+  //  todos: storage.getTodos(),
+  //  events: storage.getEvents(),
+  //  settings: storage.getSettings(),
+  //);
+
+  String? launchPayload;
+  try {
+    launchPayload = await NotificationService.instance.getLaunchPayload();
+    await NotificationService.instance.syncAllScheduled(
+      todos: storage.getTodos(),
+      events: storage.getEvents(),
+      settings: storage.getSettings(),
+    );
+  } catch (e, st) {
+    debugPrint('startup error: $e');
+    debugPrint('$st');
+  }
+
 
   runApp(
     UncontrolledProviderScope(
